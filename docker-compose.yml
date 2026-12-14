@@ -1,7 +1,7 @@
 # FloraDesk · Sprint 4 · à mettre à la racine de votre dépôt
 services:
   db:
-    image: essaadicharaf/floradesk-mysql:1.0
+    image: moyassineba/floradesk-mysql:1.0
     container_name: floradesk-db
     ports:
       - "3307:3306"

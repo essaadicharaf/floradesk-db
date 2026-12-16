@@ -1,5 +1,9 @@
 # FloraDesk — Base de données
 
+## Le projet
+
+Base de données relationnelle **MySQL 8.4** conçue pour la gestion d'une pépinière (**FloraDesk**). Elle permet de structurer le catalogue des plantes par catégorie, de suivre les fournisseurs et leurs prix d'achat, et de gérer les clients ainsi que leurs commandes dans un environnement conteneurisé avec Docker.
+
 ## L'ERD
 
 ![ERD FloraDesk](docs/erd.png)
@@ -34,3 +38,41 @@ Le modèle conceptuel compte 5 entités (`categorie`, `plante`, `fournisseur`, `
 - `commande.statut` est un `VARCHAR(20)` contraint par `CHECK (statut IN ('en attente', 'livrée', 'annulée'))`, avec `DEFAULT 'en attente'`.
 - `plante.categorie_id` est en `ON DELETE RESTRICT` : on ne peut pas supprimer une catégorie qui contient encore des plantes.
 - Les clés primaires simples sont des `INT AUTO_INCREMENT` ; les tables de liaison utilisent une clé primaire composée, ce qui empêche le même couple d'apparaître deux fois.
+
+## Structure du dépôt
+
+```text
+floradesk-db/
+├── docs/
+│   └── erd.png              # Diagramme entité-association (ERD)
+├── docker-compose.yml       # Configuration MySQL 8.4 et phpMyAdmin
+├── schema.sql               # Création des 7 tables et contraintes d'intégrité
+├── data.sql                 # Jeu de données initial
+├── requetes.sql             # 15 requêtes SQL métier et vue vstockcritique
+└── README.md                # Documentation du modèle et guide d'installation
+```
+
+## Installer et tester la base
+
+### 1. Démarrer les services Docker
+
+```bash
+docker compose up -d
+```
+
+### 2. Charger la structure, les données et les requêtes
+
+```bash
+docker compose exec db run-sql schema.sql data.sql requetes.sql
+```
+
+Pour réinitialiser complètement la base avant de relancer les scripts :
+
+```bash
+docker compose exec db reset-db
+```
+
+### 3. Accès aux outils
+
+- **Terminal MySQL interactif :** `docker compose exec db sql`
+- **phpMyAdmin :** `http://localhost:8080` (Serveur : `db`, Utilisateur : `root`, Mot de passe : `root`)

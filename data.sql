@@ -30,33 +30,84 @@ VALUES
   ('Grenadier nain', 130.00, 6, 2, 3),
   ('Aloe vera', 30.00, 25, 6, 4),
   ('Cactus cierge', 45.00, 14, 5, 4),
-  ('Echeveria elegans', 25.00, 5, 5, 4);
+  ('Echeveria elegans', 25.00, 5, 5, 4),
+  ('Jasmin étoilé', 55.00, 12, 4, 2);
 
 -- fournisseur
 INSERT INTO
   fournisseur (nom, ville, telephone)
 VALUES
-  ("for1", "safi", "0606060606"),
-  ("for2", "rabat", "0607080901"),
-  ("for3", "safi", "060102030405"),
-  ("for4", "tanger", "06055442233"),
-  ("for5", "casablanca", "0621354645"),
-  ("for6", "fes", "0612354678");
+  ('Pépinière Atlas', "safi", "0606060606"),
+  ('Jardins du Nord', "rabat", "0607080901"),
+  ('Safi Plantes', "safi", "060102030405"),
+  ('Tanger Vert', "tanger", "06055442233"),
+  ('Casa Flora', "casablanca", "0621354645"),
+  ('Fès Pépinière', "fes", "0612354678");
 
 -- client
 INSERT INTO
   client (nom, ville, telephone, email)
 VALUES
-  ("cl1", "safi", "0601010101", "cl1@email.com"),
-  ("cl2", "fes", "0602020202", "cl2@email.com"),
-  ("cl3", "fes", "0602020202", "cl3@email.com"),
-  ("cl4", "fes", "0602020202", "cl4@email.com"),
-  ("cl5", "fes", "0602020202", "cl5@email.com"),
-  ("cl6", "fes", "0602020202", "cl6@email.com"),
-  ("cl7", "fes", "0602020202", "cl7@email.com"),
-  ("cl8", "fes", "0602020202", "cl8@email.com"),
-  ("cl9", "fes", "0602020202", "cl9@email.com"),
-  ("cl10", "fes", "0602020202", "cl10@email.com");
+  (
+    'Yasmine El Amrani',
+    'safi',
+    '0600000001',
+    'cl1@email.com'
+  ),
+  (
+    'Omar Benali',
+    'fes',
+    '0600000002',
+    'cl2@email.com'
+  ),
+  (
+    'Salma Idrissi',
+    'rabat',
+    '0600000003',
+    'cl3@email.com'
+  ),
+  (
+    'Karim Tazi',
+    'casablanca',
+    '0600000004',
+    'cl4@email.com'
+  ),
+  (
+    'Nadia Berrada',
+    'marrakech',
+    '0600000005',
+    'cl5@email.com'
+  ),
+  (
+    'Hamza Alaoui',
+    'agadir',
+    '0600000006',
+    'cl6@email.com'
+  ),
+  (
+    'Lina Mansouri',
+    'tanger',
+    '0600000007',
+    'cl7@email.com'
+  ),
+  (
+    'Reda Chraibi',
+    'meknes',
+    '0600000008',
+    'cl8@email.com'
+  ),
+  (
+    'Sara Benali',
+    'oujda',
+    '0600000009',
+    'cl9@email.com'
+  ),
+  (
+    'Adam El Fassi',
+    'kenitra',
+    '0600000010',
+    'cl10@email.com'
+  );
 
 -- commande
 INSERT INTO
